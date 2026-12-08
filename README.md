@@ -13,7 +13,7 @@
 - **Chat with characters.** Pick *Talk to King Aldric / Dame Isolde / Lucien* and type what you want to say, or type any action you like.
 - **Choices.** Three suggested choices every turn if you don't feel like typing.
 - **Auto-save.** Progress is saved in your browser. **Export** and **Import** let you keep a save file or move it to another device.
-- **Fairytale look.** Floating sparkles, star bursts when you choose, and original hand-coded SVG character portraits.
+- **Fairytale look.** Floating sparkles, star bursts when you choose, and original illustrated character portraits.
 - **Bring your own key.** Uses a free [Groq](https://console.groq.com) API key that stays in your browser.
 
 ## 🏰 The cast
@@ -22,7 +22,7 @@
 |---|---|---|
 | 🌹 | **Seraphine** (you) | 16, the "Dawnbearer" princess. Secretly a girl from our world, reborn here. |
 | 👑 | **King Aldric** | Your loving, duty-bound father. Worried about the dimming Sunstone. |
-| 🛡️ | **Dame Isolde** | Your raven-haired guard and caretaker. The first to notice you've changed. |
+| 🧺 | **Dame Isolde** | Your raven-haired maid and caretaker. The first to notice you've changed. |
 | 🦅 | **Lucien** | Your childhood friend, a young falconer with a falcon named Comet. |
 
 All characters, names, and art are original.
@@ -47,7 +47,7 @@ js/story.js         ⭐ the story bible: world, characters, and the AI's instruc
 js/api.js           sends your turn to Groq and reads the answer
 js/app.js           the game loop: shows scenes, handles choices and typing
 js/save.js          saving, exporting, and importing progress
-js/portraits.js     the character portraits, drawn in SVG code
+js/portraits.js     shows the character portraits (images in img/portraits/)
 js/sparkles.js      the floating sparkle effect
 ```
 

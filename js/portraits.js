@@ -1,5 +1,6 @@
 // ============================================================
-//  portraits.js — original character portraits drawn with SVG
+//  portraits.js — character portraits. The main cast uses the
+//  illustrated images in img/portraits/; the rest is drawn with SVG
 //  code (no copied art). Each one is built from layers:
 //  magical background → back hair → body & outfit → face →
 //  front hair → crown / jewels / sparkles.
@@ -204,10 +205,21 @@ export const PORTRAITS = {
     <path d="M100 44 L114 84 L156 84 L122 108 L135 150 L100 124 L65 150 L78 108 L44 84 L86 84Z" fill="url(#narr-gold)" stroke="#fff6c4" stroke-width="2"/>`),
 };
 
+// The four main characters use illustrated portraits (img/portraits/).
+// The narrator star is still drawn in SVG code below.
+const IMAGES = {
+  seraphine: { src: "img/portraits/seraphine.jpg", alt: "Princess Seraphine" },
+  aldric: { src: "img/portraits/aldric.jpg", alt: "King Aldric" },
+  isolde: { src: "img/portraits/isolde.jpg", alt: "Dame Isolde" },
+  lucien: { src: "img/portraits/lucien.jpg", alt: "Lucien" },
+};
+
 // Every copy on the page needs its own gradient ids, otherwise a
 // hidden copy can "steal" the colors from a visible one.
 let copies = 0;
 export function portrait(key) {
+  const img = IMAGES[key];
+  if (img) return `<img class="portrait-img" src="${img.src}" alt="${img.alt}" width="512" height="512" loading="lazy" decoding="async">`;
   const n = ++copies;
   return PORTRAITS[key].replace(/id="([\w-]+)"/g, `id="$1-${n}"`).replace(/url\(#([\w-]+)\)/g, `url(#$1-${n})`);
 }

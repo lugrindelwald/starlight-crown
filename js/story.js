@@ -20,7 +20,7 @@ export const WORLD = {
 };
 
 // Each character has a short description for the AI and
-// colors for the hand-drawn SVG portrait (see portraits.js).
+// matching look of the illustrated portraits (see img/portraits/).
 export const CHARACTERS = {
   seraphine: {
     name: "Seraphine",
@@ -40,12 +40,13 @@ export const CHARACTERS = {
   },
   isolde: {
     name: "Dame Isolde",
-    title: "Royal guard and Seraphine's caretaker",
+    title: "Seraphine's lady's maid and caretaker",
     desc:
-      "Late twenties, the princess's sworn protector since childhood. Raven-black hair in a " +
-      "long braid (the ONLY non-blonde of the main cast), silver-blue armor over a deep-teal " +
-      "cloak. Dry humor, endlessly patient, notices everything — she is the first to sense " +
-      "that 'something about the princess has changed'. Caring like an older sister.",
+      "Late twenties, the princess's devoted maid and caretaker since childhood, not a " +
+      "soldier. Raven-black hair in a long braid over one shoulder (the ONLY non-blonde of " +
+      "the main cast), green eyes, a deep-green maid's uniform with a white collar and apron. " +
+      "Dry humor, endlessly patient, notices everything — she is the first to sense that " +
+      "'something about the princess has changed'. Caring like an older sister.",
   },
   lucien: {
     name: "Lucien",

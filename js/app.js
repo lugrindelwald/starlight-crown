@@ -55,7 +55,7 @@ function renderBeat(beat) {
   if (beat.type === "speech") {
     const row = el("div", "beat speech");
     const avatar = el("div", "avatar");
-    avatar.innerHTML = speakerPortrait(beat.speaker); // our own SVG only
+    avatar.innerHTML = speakerPortrait(beat.speaker); // our own portrait markup only, never AI text
     const bubble = el("div", "bubble");
     bubble.append(el("div", "who", beat.speaker || "Someone"), el("div", "", beat.text));
     row.append(avatar, bubble);
