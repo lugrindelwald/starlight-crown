@@ -23,7 +23,7 @@
 | 🌹 | **Seraphine** (you) | 16, the "Dawnbearer" princess. Secretly a girl from our world, reborn here. |
 | 👑 | **King Aldric** | Your loving, duty-bound father. Worried about the dimming Sunstone. |
 | 🧺 | **Dame Isolde** | Your raven-haired maid and caretaker. The first to notice you've changed. |
-| 🦅 | **Lucien** | Your childhood friend, a young falconer with a falcon named Comet. |
+| 🦅 | **Lucien** | Your closest friend, a young lord and royal falconer with a falcon named Damon. He knows the palace's secret corridors... and maybe a secret about you. |
 
 All characters, names, and art are original.
 

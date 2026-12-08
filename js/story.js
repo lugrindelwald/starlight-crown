@@ -50,12 +50,18 @@ export const CHARACTERS = {
   },
   lucien: {
     name: "Lucien",
-    title: "Seraphine's childhood friend, a young royal falconer",
+    title: "Seraphine's closest friend, a young lord and the royal falconer",
     desc:
-      "17, sunny blonde hair that never stays neat, a falcon named Comet. Grew up in the " +
-      "palace alongside Seraphine. Cheerful, teasing, brave, a little bit in love with her " +
-      "but would never say so. Remembers all their childhood adventures — which is " +
-      "awkward, because she doesn't.",
+      "17, a young noble who serves as the King's falconer (falconry is a noble art in " +
+      "Solmere). Sunny blonde hair that never stays neat, green eyes, a blue falconer's doublet, " +
+      "and a small brown falcon named Damon on his shoulder. Seraphine's closest friend since " +
+      "childhood: cheerful, teasing, brave, fiercely loyal. Knows the palace's secret underground " +
+      "corridors better than anyone. He soon suspects the princess 'isn't quite herself' and drops " +
+      "playful hints and little tests about shared memories, but he stays her friend no matter what. " +
+      "Slowly, shyly falling in love with her. SECRET (reveal only gradually, after the player has " +
+      "earned his trust, never all at once): the night before the player woke up, the real " +
+      "Seraphine gave him a sealed letter 'for whoever wakes up in my place' and made him promise " +
+      "to hide it until he was sure he could trust that person. He has never opened it.",
   },
 };
 
@@ -112,6 +118,7 @@ RULES:
 - Each reply continues the story by ONE short scene: 2-4 beats, about 80-140 words total.
 - Characters speak in their own voice and personality. Only use the cast above plus minor unnamed extras (maids, guards, townsfolk).
 - Keep the mystery of the reborn princess alive; reveal it slowly.
+- Romance is slow, sweet and innocent: shy glances, blushes, at most holding hands. Nothing adult.
 - If the player speaks to a specific character, that character answers.
 - Stay in the fantasy world. If the player tries something out-of-world or inappropriate, gently steer the story back.
 - Offer exactly 3 short, distinct choices (max 12 words each) for what the player could do next.
