@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Starlight Crown — an AI fairytale</title>
+  <meta name="description" content="An interactive fairytale novella. Chat with AI characters and shape the story of a reborn princess." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <main id="title-screen" class="screen">
+    <div class="title-card">
+      <div class="crown" aria-hidden="true">👑</div>
+      <h1>Starlight Crown</h1>
+      <p class="tagline">You fell asleep an ordinary girl.<br />You woke up as the princess a whole kingdom is waiting for.</p>
+      <div class="portrait-row" id="cast-row"></div>
+      <div class="menu">
+        <button id="btn-continue" class="btn primary" hidden>✨ Continue your story</button>
+        <button id="btn-new" class="btn primary">🌹 Begin a new story</button>
+        <button id="btn-import-title" class="btn">📜 Import a save file</button>
+        <button id="btn-settings-title" class="btn ghost">⚙ Settings &amp; AI key</button>
+      </div>
+      <p class="fineprint">An AI-powered interactive fairytale · Runs on your own free Groq key</p>
+    </div>
+  </main>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <main id="game-screen" class="screen" hidden>
+    <header class="topbar">
+      <div>
+        <div class="game-name">Starlight Crown</div>
+        <div id="location" class="location"></div>
+      </div>
+      <nav class="tools" aria-label="Game menu">
+        <button id="btn-export" class="icon-btn" title="Export save">💾<span>Export</span></button>
+        <button id="btn-import" class="icon-btn" title="Import save">📜<span>Import</span></button>
+        <button id="btn-settings" class="icon-btn" title="Settings">⚙<span>Settings</span></button>
+        <button id="btn-home" class="icon-btn" title="Back to title">🏰<span>Title</span></button>
+      </nav>
+    </header>
+
+    <section id="story" class="story" aria-live="polite"></section>
+
+    <section class="controls">
+      <div id="choices" class="choices"></div>
+      <form id="free-form" class="free-form" autocomplete="off">
+        <select id="target" aria-label="Who are you talking to?">
+          <option value="">✨ Do something…</option>
+          <option value="King Aldric">💬 Talk to King Aldric</option>
+          <option value="Dame Isolde">💬 Talk to Dame Isolde</option>
+          <option value="Lucien">💬 Talk to Lucien</option>
+        </select>
+        <input id="free-text" type="text" maxlength="300" placeholder="Write your own action or words…" />
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ SETTINGS DIALOG ============ -->
+  <dialog id="settings">
+    <form method="dialog" class="dialog-body" id="settings-form">
+      <h2>⚙ Settings</h2>
+
+      <label for="api-key">Your Groq API key</label>
+      <div class="row">
+        <input id="api-key" type="password" placeholder="gsk_…" autocomplete="off" spellcheck="false" />
+        <button type="button" id="btn-show-key" class="btn small">Show</button>
+      </div>
+      <p class="hint">
+        Free key: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.
+        Your key is stored <strong>only in this browser</strong> and is sent only to Groq. It is never put in your save file.
+      </p>
+
+      <label for="model">AI model</label>
+      <div class="row">
+        <select id="model"></select>
+        <button type="button" id="btn-test-key" class="btn small">Test key</button>
+      </div>
+      <p class="hint" id="key-status"></p>
+
+      <label for="player-name">Princess's name</label>
+      <input id="player-name" type="text" maxlength="24" />
+
+      <label class="check"><input id="sparkle-toggle" type="checkbox" /> Magical sparkles</label>
+
+      <div class="row end">
+        <button type="button" id="btn-forget-key" class="btn ghost small">Forget my key</button>
+        <button value="save" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input id="import-file" type="file" accept="application/json,.json" hidden />
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
