@@ -4,8 +4,8 @@
 
 **▶ Play it:** https://lugrindelwald.github.io/starlight-crown/
 
-![Title screen](docs/title.png)
-![Story screen](docs/story.png)
+![Title screen](docs/title-screen.png)
+![Story screen](docs/story-screen.png)
 
 ## ✨ Features
 
