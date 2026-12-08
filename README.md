@@ -58,7 +58,7 @@ js/sparkles.js      the floating sparkle effect
 3. The AI replies in a fixed JSON shape: `location`, `beats` (narration and speech), `choices`, and one `memory` fact.
 4. The app shows the new scene, saves it, and waits for you.
 
-**Prompt engineering notes.** The system prompt in `js/story.js` asks for short scenes (80–140 words) and exactly 3 choices. It also tells the AI never to speak for the player and to keep the mystery of the reborn princess going. The reply has to be JSON (`response_format: json_object`) so the app can always read it safely. AI text is shown with `textContent`, never as HTML.
+**Prompt engineering notes.** The system prompt in `js/story.js` asks for short scenes (80–140 words) and exactly 3 choices. It also tells the AI never to speak for the player and to keep the mystery of the reborn princess going. Lucien's secrets unlock in stages: the AI only learns about the hidden corridors after he has talked in 6 scenes, and about his secret after 14, so it can't spoil them early (`LUCIEN_UNLOCK` in `js/story.js`). The reply has to be JSON (`response_format: json_object`) so the app can always read it safely. AI text is shown with `textContent`, never as HTML.
 
 **Saving free-tier limits.** The model is `openai/gpt-oss-120b` with `reasoning_effort: "low"` and a 900-token cap. Groq's free tier allows roughly 1,000 requests a day on this model ([current limits](https://console.groq.com/docs/rate-limits)). If you hit the limit, the game shows a friendly message and a **Retry** button.
 

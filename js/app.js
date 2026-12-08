@@ -3,7 +3,7 @@
 //  choices and typed messages, asks the AI for the next scene.
 // ============================================================
 
-import { CHARACTERS, OPENING, buildSystemPrompt } from "./story.js";
+import { CHARACTERS, OPENING, buildSystemPrompt, lucienStage } from "./story.js";
 import { generateScene, listModels, DEFAULT_MODEL, FALLBACK_MODELS, PROXY_URL } from "./api.js";
 import { portrait, portraitFor } from "./portraits.js";
 import { loadSettings, saveSettings, loadGame, saveGame, exportGame, importGame } from "./save.js";
@@ -161,7 +161,11 @@ function playerLine(entry) {
 }
 
 function buildMessages() {
-  const messages = [{ role: "system", content: buildSystemPrompt(state.playerName) }];
+  // How far Lucien has opened up depends on how many scenes he has talked in.
+  const lucienScenes = state.log.filter(
+    (e) => e.kind === "scene" && e.scene.beats.some((b) => /lucien/i.test(b.speaker || ""))
+  ).length;
+  const messages = [{ role: "system", content: buildSystemPrompt(state.playerName, { lucien: lucienStage(lucienScenes) }) }];
   if (state.memories.length) {
     messages.push({ role: "system", content: "STORY SO FAR (key facts):\n- " + state.memories.join("\n- ") });
   }
