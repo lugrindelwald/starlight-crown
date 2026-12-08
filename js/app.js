@@ -5,7 +5,7 @@
 
 import { CHARACTERS, OPENING, buildSystemPrompt } from "./story.js";
 import { generateScene, listModels, DEFAULT_MODEL, FALLBACK_MODELS, PROXY_URL } from "./api.js";
-import { PORTRAITS, portraitFor } from "./portraits.js";
+import { portrait, portraitFor } from "./portraits.js";
 import { loadSettings, saveSettings, loadGame, saveGame, exportGame, importGame } from "./save.js";
 import { burst, setSparkles } from "./sparkles.js";
 
@@ -65,7 +65,7 @@ function renderBeat(beat) {
 }
 
 function speakerPortrait(name = "") {
-  if (state && name.toLowerCase().includes(state.playerName.toLowerCase())) return PORTRAITS.seraphine;
+  if (state && name.toLowerCase().includes(state.playerName.toLowerCase())) return portrait("seraphine");
   return portraitFor(name);
 }
 
@@ -288,7 +288,7 @@ function renderCastRow() {
   const row = $("cast-row");
   for (const [id, c] of Object.entries(CHARACTERS)) {
     const fig = el("figure");
-    fig.innerHTML = PORTRAITS[id];
+    fig.innerHTML = portrait(id);
     fig.append(el("figcaption", "", c.isPlayer ? "You" : c.name));
     row.append(fig);
   }
