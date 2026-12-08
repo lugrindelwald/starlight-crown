@@ -251,6 +251,10 @@ $("settings-form").addEventListener("submit", () => {
     sparkles: $("sparkle-toggle").checked,
   };
   saveSettings(settings);
+  if (state && state.playerName !== settings.playerName) {
+    state.playerName = settings.playerName; // renaming mid-story updates the current story too
+    saveGame(state);
+  }
   setSparkles(settings.sparkles);
   toast("Settings saved ✨");
 });

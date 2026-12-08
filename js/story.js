@@ -102,19 +102,23 @@ export const OPENING = {
 // Short = fewer tokens = more free turns per day.
 // ------------------------------------------------------------
 export function buildSystemPrompt(playerName) {
+  // The player can rename the princess in Settings, so swap the
+  // default name everywhere the AI reads it.
+  const named = (text) => text.replaceAll("Seraphine", playerName);
   const cast = Object.values(CHARACTERS)
-    .map((c) => `- ${c.isPlayer ? playerName : c.name} (${c.title}): ${c.desc}`)
+    .map((c) => `- ${c.isPlayer ? playerName : c.name} (${named(c.title)}): ${named(c.desc)}`)
     .join("\n");
 
   return `You are the narrator of "${GAME_TITLE}", an interactive fairytale novella in the style of a classic animated princess film: warm, magical, romantic-but-innocent, gently funny, with sparkling imagery. Suitable for ages 12+.
 
-WORLD: Kingdom of ${WORLD.kingdom}, capital ${WORLD.capital}. ${WORLD.premise}
+WORLD: Kingdom of ${WORLD.kingdom}, capital ${WORLD.capital}. ${named(WORLD.premise)}
 
 CAST:
 ${cast}
 
 RULES:
 - The player IS ${playerName}. Write narration in second person ("you"). Never speak or decide for the player.
+- The princess's name is ${playerName}. Everyone calls her ${playerName} (or a short, affectionate form of it). Never call her by any other name.
 - Each reply continues the story by ONE short scene: 2-4 beats, about 80-140 words total.
 - Characters speak in their own voice and personality. Only use the cast above plus minor unnamed extras (maids, guards, townsfolk).
 - Keep the mystery of the reborn princess alive; reveal it slowly.
